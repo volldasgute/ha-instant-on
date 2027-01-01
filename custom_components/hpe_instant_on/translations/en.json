@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HPE Instant On",
+        "description": "This integration uses an interface that HPE neither publishes nor supports. HPE can change or block it at any time, and using it may conflict with the terms of service. Use a separate account with view-only rights and two-factor authentication. Your password is used once and not stored.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "accept_risk": "I understand and accept the risk"
+        }
+      },
+      "sites": {
+        "title": "Select sites",
+        "data": {
+          "sites": "Sites"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "HPE ended the session of {username}. Sign in once more.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "mfa": {
+        "title": "One-time code",
+        "description": "Enter the current code from your authenticator app.",
+        "data": {
+          "mfa_code": "Code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email or password is wrong.",
+      "invalid_code": "The code is wrong or has expired. Wait for the next one.",
+      "account_locked": "HPE locked this account. Unlock it in the Instant On portal.",
+      "rate_limited": "Too many attempts. Wait a few minutes.",
+      "cannot_connect": "The Instant On cloud can't be reached.",
+      "no_sites": "This account has no sites. Invite it to one first.",
+      "select_site": "Select at least one site.",
+      "unknown": "Unexpected error, see the log.",
+      "accept_risk": "Please confirm the risk."
+    },
+    "abort": {
+      "already_configured": "This account is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "track_clients": "Create device trackers for clients",
+          "show_panel": "Show the Network panel in the sidebar",
+          "internet_health": "Monitor internet health",
+          "speedtest_hours": "Run a speed test every (hours, 0 = never)",
+          "name_lookup": "Look up names for unnamed clients",
+          "active_scan": "Scan the local network to find wired clients' IP addresses",
+          "follow_rooms": "Keep each client's network link in the same room as its device",
+          "notify_new_clients": "Tell me when a device Home Assistant doesn't know joins the network"
+        },
+        "data_description": {
+          "show_panel": "Lists all clients with MAC and IP addresses, so only administrators see it.",
+          "internet_health": "Checks latency, packet loss, DNS and HTTPS every 30 seconds. Contacts Cloudflare and Google.",
+          "speedtest_hours": "A test uses up to about 350 MB and contacts Cloudflare. Needs the internet health option.",
+          "name_lookup": "Uses the MAC vendor (offline database), Home Assistant's device names, mDNS, DHCP, reverse DNS and NetBIOS. Nothing about your clients is sent outside your network.",
+          "active_scan": "Once an hour, sends one small packet to each address on the Home Assistant host's subnet so wired clients show up in its ARP table. Helps name wired devices; some security tools may notice it.",
+          "follow_rooms": "When a client's MAC address matches a device another integration set up (a Sonos, a camera, a TV), its network link device moves to that device's room whenever you move the device. Clients with no match are left where you put them.",
+          "notify_new_clients": "Shows a notification the first time a device that isn't in Home Assistant connects, and always fires the hpe_instant_on_new_client event for your own automations. Devices already on the network when you turned this on don't count as new."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "clients": {
+        "name": "Clients"
+      },
+      "wireless_clients": {
+        "name": "Wireless clients"
+      },
+      "wired_clients": {
+        "name": "Wired clients"
+      },
+      "devices": {
+        "name": "Network devices"
+      },
+      "active_alerts": {
+        "name": "Active alerts"
+      },
+      "health_score": {
+        "name": "Health score"
+      },
+      "throughput_down": {
+        "name": "Download throughput"
+      },
+      "throughput_up": {
+        "name": "Upload throughput"
+      },
+      "device_clients": {
+        "name": "Clients"
+      },
+      "channel_utilization": {
+        "name": "Channel utilization"
+      },
+      "poe_power": {
+        "name": "PoE power"
+      },
+      "internet_status": {
+        "name": "Internet status",
+        "state": {
+          "healthy": "Healthy",
+          "degraded": "Degraded",
+          "down": "Down"
+        }
+      },
+      "internet_latency": {
+        "name": "Latency"
+      },
+      "internet_jitter": {
+        "name": "Jitter"
+      },
+      "internet_packet_loss": {
+        "name": "Packet loss"
+      },
+      "internet_dns": {
+        "name": "DNS lookup"
+      },
+      "internet_https": {
+        "name": "HTTPS response"
+      },
+      "internet_download": {
+        "name": "Download speed"
+      },
+      "internet_upload": {
+        "name": "Upload speed"
+      },
+      "internet_host_link": {
+        "name": "Host link speed"
+      },
+      "not_in_ha": {
+        "name": "Clients not in Home Assistant"
+      }
+    },
+    "binary_sensor": {
+      "internet": {
+        "name": "Internet"
+      }
+    },
+    "button": {
+      "speedtest": {
+        "name": "Run speed test"
+      }
+    }
+  }
+}

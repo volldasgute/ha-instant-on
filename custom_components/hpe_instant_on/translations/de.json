@@ -1,0 +1,158 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HPE Instant On",
+        "description": "Diese Integration nutzt eine Schnittstelle, die HPE weder veröffentlicht noch unterstützt. HPE kann sie jederzeit ändern oder sperren, und die Nutzung kann den Nutzungsbedingungen widersprechen. Verwende ein eigenes Konto nur mit Leserechten und Zwei-Faktor-Anmeldung. Dein Passwort wird einmal benutzt und nicht gespeichert.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort",
+          "accept_risk": "Ich verstehe das Risiko und akzeptiere es"
+        }
+      },
+      "sites": {
+        "title": "Standorte auswählen",
+        "data": {
+          "sites": "Standorte"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "HPE hat die Sitzung von {username} beendet. Melde dich einmal neu an.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "mfa": {
+        "title": "Einmalcode",
+        "description": "Gib den aktuellen Code aus deiner Authenticator-App ein.",
+        "data": {
+          "mfa_code": "Code"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-Mail oder Passwort ist falsch.",
+      "invalid_code": "Der Code ist falsch oder abgelaufen. Warte auf den nächsten.",
+      "account_locked": "HPE hat dieses Konto gesperrt. Entsperre es im Instant-On-Portal.",
+      "rate_limited": "Zu viele Versuche. Warte ein paar Minuten.",
+      "cannot_connect": "Die Instant-On-Cloud ist nicht erreichbar.",
+      "no_sites": "Dieses Konto hat keinen Standort. Lade es zuerst zu einem ein.",
+      "select_site": "Wähle mindestens einen Standort.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll.",
+      "accept_risk": "Bitte bestätige das Risiko."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist schon eingerichtet.",
+      "reauth_successful": "Wieder angemeldet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)",
+          "track_clients": "Anwesenheit je Gerät anlegen",
+          "show_panel": "„Netzwerk“ in der Seitenleiste zeigen",
+          "internet_health": "Internetverbindung überwachen",
+          "speedtest_hours": "Speedtest alle (Stunden, 0 = nie)",
+          "name_lookup": "Namen für unbenannte Geräte suchen",
+          "active_scan": "Lokales Netz nach IP-Adressen absuchen",
+          "follow_rooms": "Räume der passenden Geräte übernehmen",
+          "notify_new_clients": "Unbekannte neue Geräte melden"
+        },
+        "data_description": {
+          "show_panel": "Zeigt alle Geräte mit MAC- und IP-Adresse, deshalb nur für Administratoren.",
+          "internet_health": "Prüft alle 30 Sekunden Latenz, Paketverlust, DNS und HTTPS. Kontaktiert Cloudflare und Google.",
+          "speedtest_hours": "Ein Test verbraucht bis zu etwa 350 MB und kontaktiert Cloudflare. Setzt die Internetüberwachung voraus.",
+          "name_lookup": "Nutzt Hersteller-Datenbank, Home Assistant, mDNS, DHCP, DNS und NetBIOS. Die Datenbank wird von wireshark.org geladen, über deine Geräte wird dabei nichts gesendet.",
+          "active_scan": "Sendet einmal pro Stunde ein kleines Paket an jede Adresse im Netz von Home Assistant. Sicherheitsprogramme können das melden.",
+          "follow_rooms": "Gehört eine MAC-Adresse zu einem Gerät in Home Assistant, bekommt der Netzwerkeintrag denselben Raum.",
+          "notify_new_clients": "Meldet Geräte, die zum ersten Mal im Netz sind und die Home Assistant nicht kennt. Löst außerdem das Ereignis hpe_instant_on_new_client aus."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "clients": {
+        "name": "Clients"
+      },
+      "wireless_clients": {
+        "name": "WLAN-Clients"
+      },
+      "wired_clients": {
+        "name": "LAN-Clients"
+      },
+      "devices": {
+        "name": "Netzwerkgeräte"
+      },
+      "active_alerts": {
+        "name": "Aktive Warnungen"
+      },
+      "health_score": {
+        "name": "Zustand"
+      },
+      "throughput_down": {
+        "name": "Durchsatz Empfang"
+      },
+      "throughput_up": {
+        "name": "Durchsatz Senden"
+      },
+      "device_clients": {
+        "name": "Clients"
+      },
+      "channel_utilization": {
+        "name": "Kanalauslastung"
+      },
+      "poe_power": {
+        "name": "PoE-Leistung"
+      },
+      "internet_status": {
+        "name": "Internetstatus",
+        "state": {
+          "healthy": "In Ordnung",
+          "degraded": "Beeinträchtigt",
+          "down": "Ausgefallen"
+        }
+      },
+      "internet_latency": {
+        "name": "Latenz"
+      },
+      "internet_jitter": {
+        "name": "Jitter"
+      },
+      "internet_packet_loss": {
+        "name": "Paketverlust"
+      },
+      "internet_dns": {
+        "name": "DNS-Antwort"
+      },
+      "internet_https": {
+        "name": "HTTPS-Antwort"
+      },
+      "internet_download": {
+        "name": "Download"
+      },
+      "internet_upload": {
+        "name": "Upload"
+      },
+      "internet_host_link": {
+        "name": "Netzwerkanschluss von Home Assistant"
+      },
+      "not_in_ha": {
+        "name": "Clients ohne Gerät in Home Assistant"
+      }
+    },
+    "binary_sensor": {
+      "internet": {
+        "name": "Internet"
+      }
+    },
+    "button": {
+      "speedtest": {
+        "name": "Speedtest starten"
+      }
+    }
+  }
+}
