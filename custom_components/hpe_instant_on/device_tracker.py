@@ -51,7 +51,6 @@ class ClientTracker(InstantOnEntity, ScannerEntity):
     def __init__(self, coordinator, site_id: str, mac: str) -> None:
         super().__init__(coordinator, site_id)
         self._mac = mac
-        self._attr_unique_id = f"client_{mac}"
         self._last: dict[str, Any] = self._client or {}
 
     async def async_prepare_to_add_to_hass(self) -> None:

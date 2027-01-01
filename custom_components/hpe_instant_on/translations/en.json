@@ -44,7 +44,8 @@
     },
     "abort": {
       "already_configured": "This account is already set up.",
-      "reauth_successful": "Signed in again."
+      "reauth_successful": "Signed in again.",
+      "already_in_progress": "This account is already being set up."
     }
   },
   "options": {

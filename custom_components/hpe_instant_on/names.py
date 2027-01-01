@@ -419,6 +419,8 @@ class ClientNamer:
         by_ip: dict[str, dict[str, Any]] = {}
         by_mac: dict[str, dict[str, Any]] = {}
         by_tail: dict[str, list[dict[str, Any]]] = {}
+        if "zeroconf" not in self.hass.config.components:  # asking for it would start a second instance
+            return {"by_ip": by_ip, "by_mac": by_mac, "by_tail": {}}
         try:
             from homeassistant.components import zeroconf
             from zeroconf import DNSAddress, DNSService

@@ -73,11 +73,16 @@ async def test_wrong_code_then_right(hass, cloud):
 
 
 async def test_form_errors(hass, cloud):
-    assert (await start(hass, {**LOGIN, "accept_risk": False}))["errors"] == {"base": "accept_risk"}
+    flow = await start(hass, {**LOGIN, "accept_risk": False})
+    assert flow["errors"] == {"base": "accept_risk"}
     assert cloud.calls == []
-    assert (await start(hass, {**LOGIN, "password": "falsch"}))["errors"] == {"base": "invalid_auth"}
     cloud.fail["/settings.json"] = Response(503)
-    assert (await start(hass))["errors"] == {"base": "cannot_connect"}
+    flow = await go_on(hass, flow, LOGIN)
+    assert flow["errors"] == {"base": "cannot_connect"}
+    cloud.fail.clear()
+    flow = await go_on(hass, flow, {**LOGIN, "password": "falsch"})
+    assert flow["errors"] == {"base": "invalid_auth"}
+    assert (await go_on(hass, flow, LOGIN))["step_id"] == "mfa"
 
 
 async def test_abandoned_sign_in_is_revoked(hass, cloud):
@@ -152,7 +157,7 @@ async def test_options_add_trackers(hass, cloud):
     assert not (defaults["internet_health"] or defaults["active_scan"] or defaults["speedtest_hours"])
     await hass.config_entries.options.async_configure(flow["flow_id"], {**defaults, "track_clients": True})
     await hass.async_block_till_done(wait_background_tasks=True)
-    assert er.async_get(hass).async_get_entity_id("device_tracker", DOMAIN, f"client_{PHONE}")
+    assert er.async_get(hass).async_get_entity_id("device_tracker", DOMAIN, PHONE)
 
 
 async def test_new_device_appears(hass, cloud):
@@ -202,6 +207,8 @@ async def test_overview_is_for_admins(hass, cloud, hass_ws_client, hass_read_onl
 
 async def test_devices_are_linked(hass, cloud):
     await set_up(hass)
-    registry = dr.async_get(hass)
-    site = registry.async_get_device({(DOMAIN, "site_site-1")})
-    assert registry.async_get_device({(DOMAIN, "dev_ap-1")}).via_device_id == site.id
+    (entry,) = hass.config_entries.async_entries(DOMAIN)
+    devices = {
+        ident[1]: dev for dev in dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id) for ident in dev.identifiers
+    }
+    assert devices["dev_ap-1"].via_device_id == devices["site_site-1"].id

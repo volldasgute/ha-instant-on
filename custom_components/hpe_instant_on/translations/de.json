@@ -44,7 +44,8 @@
     },
     "abort": {
       "already_configured": "Dieses Konto ist schon eingerichtet.",
-      "reauth_successful": "Wieder angemeldet."
+      "reauth_successful": "Wieder angemeldet.",
+      "already_in_progress": "Dieses Konto wird gerade schon eingerichtet."
     }
   },
   "options": {

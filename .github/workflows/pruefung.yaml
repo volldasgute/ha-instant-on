@@ -35,4 +35,5 @@ jobs:
         with:
           category: integration
           # Logo und Themen kommen vor der ersten Veröffentlichung.
-          ignore: brands topics
+          # GitHub erkennt die Lizenz erst, wenn sie im Hauptzweig liegt.
+          ignore: brands topics ${{ github.event_name == 'pull_request' && 'license' || '' }}
